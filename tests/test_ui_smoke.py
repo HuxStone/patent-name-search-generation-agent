@@ -7,7 +7,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
-from PySide6.QtWidgets import QComboBox, QGroupBox, QToolBar
+from PySide6.QtWidgets import QComboBox, QGroupBox, QHBoxLayout, QSplitter, QToolBar, QVBoxLayout
 
 from patent_namer.models import EligibilityMatch, PatentCandidate, PreexamClass, ProtectionCenter
 from patent_namer.paths import AppPaths
@@ -74,6 +74,36 @@ class UISmokeTests(unittest.TestCase):
         self.assertEqual(window.copy_button.parentWidget(), window.output_box)
         self.assertEqual(window.output_text.verticalScrollBarPolicy(), Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
 
+    def test_main_layout_places_input_left_output_right_candidates_bottom(self):
+        window = MainWindow()
+        root_layout = window.centralWidget().layout()
+        work_layout = window.work_area.layout()
+
+        self.assertIsInstance(root_layout, QVBoxLayout)
+        self.assertIs(root_layout.itemAt(0).widget(), window.control_panel)
+        self.assertIs(root_layout.itemAt(1).widget(), window.main_splitter)
+        self.assertIsInstance(window.main_splitter, QSplitter)
+        self.assertEqual(window.main_splitter.orientation(), Qt.Orientation.Vertical)
+        self.assertIs(window.main_splitter.widget(0), window.work_area)
+        self.assertIs(window.main_splitter.widget(1), window.candidate_box)
+        self.assertGreaterEqual(window.main_splitter.handleWidth(), 6)
+        self.assertIsInstance(work_layout, QHBoxLayout)
+        self.assertIs(work_layout.itemAt(0).widget(), window.input_box)
+        self.assertIs(work_layout.itemAt(1).widget(), window.output_box)
+        self.assertEqual(work_layout.stretch(0), 1)
+        self.assertEqual(work_layout.stretch(1), 1)
+
+    def test_left_input_area_only_contains_text_and_query_editor(self):
+        window = MainWindow()
+        input_layout = window.input_box.layout()
+
+        self.assertIsInstance(input_layout, QVBoxLayout)
+        self.assertEqual(window.input_title.text(), "输入")
+        self.assertIs(input_layout.itemAt(0).widget(), window.input_title)
+        self.assertIs(input_layout.itemAt(1).widget(), window.text_input)
+        self.assertIs(input_layout.itemAt(2).widget(), window.query_editor_bar)
+        self.assertEqual(window.text_input.minimumHeight(), window.output_text.minimumHeight())
+
     def test_candidate_table_is_scrollable_and_uses_compact_columns(self):
         window = MainWindow()
         candidate = PatentCandidate(
@@ -93,7 +123,7 @@ class UISmokeTests(unittest.TestCase):
             for index in range(window.candidate_table.columnCount())
         ]
 
-        self.assertEqual(headers, ["选择", "原名称", "公开号", "分类号"])
+        self.assertEqual(headers, ["原名称", "公开号", "分类号", "选择"])
         self.assertEqual(window.candidate_table.verticalScrollBarPolicy(), Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.assertEqual(window._selected_candidates(), [candidate])
 
@@ -101,8 +131,67 @@ class UISmokeTests(unittest.TestCase):
         window = MainWindow()
 
         self.assertEqual(window.text_input.verticalScrollBarPolicy(), Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
-        self.assertEqual(window.search_button.parentWidget(), window.input_action_bar)
+        self.assertEqual(window.search_button.parentWidget(), window.query_editor_bar)
+        self.assertEqual(window.query_editor_bar.layout().itemAt(window.query_editor_bar.layout().count() - 1).widget(), window.search_button)
         self.assertEqual(window.rewrite_button.parentWidget(), window.candidate_action_bar)
+        self.assertEqual(window.candidate_action_bar.layout().itemAt(window.candidate_action_bar.layout().count() - 1).widget(), window.rewrite_button)
+
+    def test_region_label_and_input_are_preexam_specific(self):
+        window = MainWindow()
+
+        self.assertEqual(window.region_label.text(), "地区（仅预审可用）")
+        self.assertEqual(window.region_query_input.placeholderText(), "输入城市名")
+        self.assertLessEqual(window.region_query_input.maximumWidth(), 160)
+        self.assertEqual(window.protection_center_combo.itemText(0), "")
+
+    def test_input_text_generates_editable_query_keywords_and_classification_preview(self):
+        window = MainWindow()
+        window.text_input.setPlainText("低空无人机巡检图像识别与输电线路缺陷定位")
+        window.class_input.setCurrentText("G06V20/10")
+        window._update_parse_preview()
+
+        self.assertEqual(window.object_keyword_input.text(), "低空无人机")
+        self.assertEqual(window.action_keyword_input.text(), "巡检图像识别")
+        self.assertEqual(window.query_class_input.text(), "G06V20/10")
+
+        window.object_keyword_input.setText("无人机平台")
+        request = window._request_from_form()
+
+        self.assertEqual(request.keywords, ["无人机平台", "巡检图像识别"])
+        self.assertEqual(request.classifications, ["G06V20/10"])
+        self.assertNotIn(request.field, request.keywords)
+
+    def test_priority_requires_manual_classification_before_search(self):
+        window = MainWindow()
+        window.mode_combo.setCurrentText("优审发明")
+        window.text_input.setPlainText("工业零件表面缺陷视觉检测")
+        window._update_parse_preview()
+
+        self.assertFalse(window._validate_search_request(window._request_from_form(), show_message=False))
+
+        window.class_input.setCurrentText("G06V20/10")
+
+        self.assertTrue(window._validate_search_request(window._request_from_form(), show_message=False))
+
+    def test_preexam_uses_selected_classification_for_query_and_rewrite(self):
+        window = MainWindow()
+        window.preexam_center_lookup = lambda text: [
+            ProtectionCenter(center="中心A", region="浙江 杭州", detail_url="/a.html")
+        ]
+        window.preexam_class_lookup = lambda center: [
+            PreexamClass(classification="G06V", class_name="图像识别", center=center.center),
+            PreexamClass(classification="G06F", class_name="电数字数据处理", center=center.center),
+        ]
+
+        window.mode_combo.setCurrentText("预审发明")
+        window.region_query_input.setText("杭州")
+        window._update_protection_center_options()
+        window.class_input.setCurrentText("G06F")
+        window.text_input.setPlainText("电商商品图像自动识别与违规内容检测")
+        request = window._request_from_form()
+
+        self.assertEqual(request.classifications, ["G06F"])
+        self.assertEqual(window.query_class_input.text(), "G06F")
 
     def test_settings_dialog_has_default_search_source(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -126,6 +215,9 @@ class UISmokeTests(unittest.TestCase):
         self.assertIn("Google Patents 检索式", output)
         self.assertIn("patents.google.com", output)
         self.assertEqual(window.candidate_table.rowCount(), 0)
+        self.assertIn('"低空无人机"', output)
+        self.assertIn('"巡检图像识别"', output)
+        self.assertNotIn("缺陷定位", output)
 
     def test_priority_rewrite_uses_matched_classification(self):
         window = MainWindow()
@@ -199,10 +291,12 @@ class UISmokeTests(unittest.TestCase):
 
         window.class_input.setCurrentText("G06F")
         window.keyword_input.setCurrentText("电数字数据处理")
+        window.object_keyword_input.setText("工业物联网设备")
+        window.action_keyword_input.setText("状态采集")
         request = window._request_from_form()
 
         self.assertEqual(request.classifications, ["G06F"])
-        self.assertEqual(request.explicit_keywords, ["电数字数据处理"])
+        self.assertEqual(request.explicit_keywords, ["工业物联网设备", "状态采集"])
 
     def test_switching_protection_center_replaces_classification_options(self):
         window = MainWindow()

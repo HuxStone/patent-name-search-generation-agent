@@ -5,6 +5,7 @@ import json
 import requests
 
 from .models import PatentCandidate, RewriteResult
+from .query_keywords import QueryKeywords, generate_query_keywords
 
 
 class DeepSeekRewriter:
@@ -52,6 +53,34 @@ class DeepSeekRewriter:
             title = first[: -len(classification)].strip()
         intro = lines[1] if len(lines) > 1 else ""
         return RewriteResult(title=title, classification=classification, intro=intro)
+
+    def suggest_query_keywords(self, text: str) -> QueryKeywords:
+        if not self.api_key:
+            return generate_query_keywords(text)
+        payload = {
+            "model": self.model,
+            "temperature": 0.1,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "从技术方案中提取两个中文检索关键词，只输出JSON：{\"object\":\"用什么东西\",\"action\":\"干什么事情\"}。",
+                },
+                {"role": "user", "content": text},
+            ],
+        }
+        response = requests.post(
+            f"{self.base_url}/v1/chat/completions",
+            headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            timeout=60,
+        )
+        response.raise_for_status()
+        content = response.json()["choices"][0]["message"]["content"].strip()
+        try:
+            data = json.loads(content.strip("` \n").removeprefix("json").strip())
+            return QueryKeywords(str(data.get("object") or "").strip(), str(data.get("action") or "").strip())
+        except Exception:
+            return generate_query_keywords(text)
 
 
 def fallback_rewrite(mode: str, candidate: PatentCandidate, classification: str = "") -> RewriteResult:

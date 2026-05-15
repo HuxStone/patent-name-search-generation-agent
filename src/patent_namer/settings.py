@@ -34,7 +34,7 @@ class ConfigStore:
             llm_base_url=values.get("LLM_BASE_URL") or values.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
             llm_api_key=values.get("LLM_API_KEY") or values.get("DEEPSEEK_API_KEY", ""),
             llm_model=values.get("LLM_MODEL") or values.get("DEEPSEEK_MODEL", "deepseek-chat"),
-            default_count=int(values.get("DEFAULT_COUNT", "1") or "1"),
+            default_count=max(1, min(int(values.get("DEFAULT_COUNT", "1") or "1"), 10)),
             cache_ttl_days=int(values.get("CACHE_TTL_DAYS", "30") or "30"),
         )
 
