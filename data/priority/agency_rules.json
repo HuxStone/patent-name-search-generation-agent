@@ -1,0 +1,802 @@
+{
+  "河北": {
+    "agency": "石家庄代办处",
+    "region": "河北",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号\n其中，A、C部的部分分类号暂不推荐",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "石家庄代办处": {
+    "agency": "石家庄代办处",
+    "region": "河北",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号\n其中，A、C部的部分分类号暂不推荐",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "石家庄": {
+    "agency": "石家庄代办处",
+    "region": "河北",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号\n其中，A、C部的部分分类号暂不推荐",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "山西": {
+    "agency": "太原代办处",
+    "region": "山西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "太原代办处": {
+    "agency": "太原代办处",
+    "region": "山西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "太原": {
+    "agency": "太原代办处",
+    "region": "山西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "辽宁": {
+    "agency": "沈阳代办处",
+    "region": "辽宁",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "沈阳代办处": {
+    "agency": "沈阳代办处",
+    "region": "辽宁",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "沈阳": {
+    "agency": "沈阳代办处",
+    "region": "辽宁",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "吉林": {
+    "agency": "长春代办处",
+    "region": "吉林",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "长春代办处": {
+    "agency": "长春代办处",
+    "region": "吉林",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "长春": {
+    "agency": "长春代办处",
+    "region": "吉林",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "山东": {
+    "agency": "济南代办处",
+    "region": "山东",
+    "agencyRule": "conditional_org_main_only",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n[事业单位只看主分类号]",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "济南代办处": {
+    "agency": "济南代办处",
+    "region": "山东",
+    "agencyRule": "conditional_org_main_only",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n[事业单位只看主分类号]",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "济南": {
+    "agency": "济南代办处",
+    "region": "山东",
+    "agencyRule": "conditional_org_main_only",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n[事业单位只看主分类号]",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "青岛": {
+    "agency": "青岛分理处",
+    "region": "青岛",
+    "agencyRule": "conditional_org_main_only",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n[事业单位只看主分类号]",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "青岛分理处": {
+    "agency": "青岛分理处",
+    "region": "青岛",
+    "agencyRule": "conditional_org_main_only",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n[事业单位只看主分类号]",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "青岛代办处": {
+    "agency": "青岛分理处",
+    "region": "青岛",
+    "agencyRule": "conditional_org_main_only",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n[事业单位只看主分类号]",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "黑龙江": {
+    "agency": "哈尔滨代办处",
+    "region": "黑龙江",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "哈尔滨代办处": {
+    "agency": "哈尔滨代办处",
+    "region": "黑龙江",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "哈尔滨": {
+    "agency": "哈尔滨代办处",
+    "region": "黑龙江",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "江苏": {
+    "agency": "南京代办处",
+    "region": "江苏",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "南京代办处": {
+    "agency": "南京代办处",
+    "region": "江苏",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "南京": {
+    "agency": "南京代办处",
+    "region": "江苏",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "苏州": {
+    "agency": "苏州分理处",
+    "region": "苏州",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "苏州分理处": {
+    "agency": "苏州分理处",
+    "region": "苏州",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "苏州代办处": {
+    "agency": "苏州分理处",
+    "region": "苏州",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "浙江": {
+    "agency": "杭州代办处",
+    "region": "浙江",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "杭州代办处": {
+    "agency": "杭州代办处",
+    "region": "浙江",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "杭州": {
+    "agency": "杭州代办处",
+    "region": "浙江",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "安徽": {
+    "agency": "合肥代办处",
+    "region": "安徽",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "合肥代办处": {
+    "agency": "合肥代办处",
+    "region": "安徽",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "合肥": {
+    "agency": "合肥代办处",
+    "region": "安徽",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "江西": {
+    "agency": "南昌代办处",
+    "region": "江西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "南昌代办处": {
+    "agency": "南昌代办处",
+    "region": "江西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "南昌": {
+    "agency": "南昌代办处",
+    "region": "江西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "河南": {
+    "agency": "郑州代办处",
+    "region": "河南",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "郑州代办处": {
+    "agency": "郑州代办处",
+    "region": "河南",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "郑州": {
+    "agency": "郑州代办处",
+    "region": "河南",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "湖北": {
+    "agency": "武汉代办处",
+    "region": "湖北",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "武汉代办处": {
+    "agency": "武汉代办处",
+    "region": "湖北",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "武汉": {
+    "agency": "武汉代办处",
+    "region": "湖北",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "湖南": {
+    "agency": "长沙代办处",
+    "region": "湖南",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "长沙代办处": {
+    "agency": "长沙代办处",
+    "region": "湖南",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "长沙": {
+    "agency": "长沙代办处",
+    "region": "湖南",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "广东": {
+    "agency": "广州代办处",
+    "region": "广东",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "广州代办处": {
+    "agency": "广州代办处",
+    "region": "广东",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "广州": {
+    "agency": "广州代办处",
+    "region": "广东",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "海南": {
+    "agency": "海口代办处",
+    "region": "海南",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "海口代办处": {
+    "agency": "海口代办处",
+    "region": "海南",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "海口": {
+    "agency": "海口代办处",
+    "region": "海南",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "四川": {
+    "agency": "成都代办处",
+    "region": "四川",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "成都代办处": {
+    "agency": "成都代办处",
+    "region": "四川",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "成都": {
+    "agency": "成都代办处",
+    "region": "四川",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "贵州": {
+    "agency": "贵阳代办处",
+    "region": "贵州",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "贵阳代办处": {
+    "agency": "贵阳代办处",
+    "region": "贵州",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "贵阳": {
+    "agency": "贵阳代办处",
+    "region": "贵州",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "云南": {
+    "agency": "昆明代办处",
+    "region": "云南",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "昆明代办处": {
+    "agency": "昆明代办处",
+    "region": "云南",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "昆明": {
+    "agency": "昆明代办处",
+    "region": "云南",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "陕西": {
+    "agency": "西安代办处",
+    "region": "陕西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n（通过优先审查关键办法，仅3.4款也可以走优审）",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "西安代办处": {
+    "agency": "西安代办处",
+    "region": "陕西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n（通过优先审查关键办法，仅3.4款也可以走优审）",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "西安": {
+    "agency": "西安代办处",
+    "region": "陕西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n（通过优先审查关键办法，仅3.4款也可以走优审）",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "甘肃": {
+    "agency": "兰州代办处",
+    "region": "甘肃",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "兰州代办处": {
+    "agency": "兰州代办处",
+    "region": "甘肃",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "兰州": {
+    "agency": "兰州代办处",
+    "region": "甘肃",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "青海": {
+    "agency": "西宁代办处",
+    "region": "青海",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "西宁代办处": {
+    "agency": "西宁代办处",
+    "region": "青海",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "西宁": {
+    "agency": "西宁代办处",
+    "region": "青海",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "内蒙古自治区": {
+    "agency": "呼和浩特代办处",
+    "region": "内蒙古",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n政策文件上的不看具体大类所归属的小类；也就是政策文件上是什么分类号就是什么分类号；但是看*的归属关系",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "内蒙古": {
+    "agency": "呼和浩特代办处",
+    "region": "内蒙古",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n政策文件上的不看具体大类所归属的小类；也就是政策文件上是什么分类号就是什么分类号；但是看*的归属关系",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "呼和浩特代办处": {
+    "agency": "呼和浩特代办处",
+    "region": "内蒙古",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n政策文件上的不看具体大类所归属的小类；也就是政策文件上是什么分类号就是什么分类号；但是看*的归属关系",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "呼和浩特": {
+    "agency": "呼和浩特代办处",
+    "region": "内蒙古",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行\n政策文件上的不看具体大类所归属的小类；也就是政策文件上是什么分类号就是什么分类号；但是看*的归属关系",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "新疆维吾尔自治区": {
+    "agency": "乌鲁木齐代办处",
+    "region": "新疆",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "新疆": {
+    "agency": "乌鲁木齐代办处",
+    "region": "新疆",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "乌鲁木齐代办处": {
+    "agency": "乌鲁木齐代办处",
+    "region": "新疆",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "乌鲁木齐": {
+    "agency": "乌鲁木齐代办处",
+    "region": "新疆",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "广西壮族自治区": {
+    "agency": "南宁代办处",
+    "region": "广西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "广西": {
+    "agency": "南宁代办处",
+    "region": "广西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "南宁代办处": {
+    "agency": "南宁代办处",
+    "region": "广西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "南宁": {
+    "agency": "南宁代办处",
+    "region": "广西",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "宁夏回族自治区": {
+    "agency": "银川代办处",
+    "region": "宁夏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "宁夏": {
+    "agency": "银川代办处",
+    "region": "宁夏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "银川代办处": {
+    "agency": "银川代办处",
+    "region": "宁夏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "银川": {
+    "agency": "银川代办处",
+    "region": "宁夏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "西藏自治区": {
+    "agency": "拉萨代办处",
+    "region": "西藏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "西藏": {
+    "agency": "拉萨代办处",
+    "region": "西藏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "拉萨代办处": {
+    "agency": "拉萨代办处",
+    "region": "西藏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "拉萨": {
+    "agency": "拉萨代办处",
+    "region": "西藏",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "北京": {
+    "agency": "北京代办处",
+    "region": "北京",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "北京代办处": {
+    "agency": "北京代办处",
+    "region": "北京",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "天津": {
+    "agency": "天津代办处",
+    "region": "天津",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "天津代办处": {
+    "agency": "天津代办处",
+    "region": "天津",
+    "agencyRule": "main_and_sub",
+    "applicantType": "unknown",
+    "note": "主分类/副分类号都行",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "上海": {
+    "agency": "上海代办处",
+    "region": "上海",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "上海代办处": {
+    "agency": "上海代办处",
+    "region": "上海",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "重庆": {
+    "agency": "重庆代办处",
+    "region": "重庆",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "重庆代办处": {
+    "agency": "重庆代办处",
+    "region": "重庆",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "福建": {
+    "agency": "福州代办处",
+    "region": "福建",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "福州代办处": {
+    "agency": "福州代办处",
+    "region": "福建",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  },
+  "福州": {
+    "agency": "福州代办处",
+    "region": "福建",
+    "agencyRule": "main_only",
+    "applicantType": "unknown",
+    "note": "只看主分类号",
+    "source": "C:\\Users\\Administrator\\Desktop\\代办处及分类号规则.xlsx"
+  }
+}
