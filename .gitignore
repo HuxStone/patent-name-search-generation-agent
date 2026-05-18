@@ -6,3 +6,5 @@ __pycache__/
 .ruff_cache/
 .superpowers/
 data/cache/
+build/
+dist/

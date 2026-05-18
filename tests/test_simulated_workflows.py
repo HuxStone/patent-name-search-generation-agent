@@ -55,7 +55,8 @@ def sample_candidates():
 
 class SimulatedWorkflowTests(unittest.TestCase):
     def test_normal_search_simulation_keeps_inventions_only(self):
-        workflow = PatentWorkflow(cprs=FakeCPRS(sample_candidates()), basis_rows=[], jjsip=FakeJJSIP())
+        cprs = FakeCPRS(sample_candidates())
+        workflow = PatentWorkflow(cprs=cprs, basis_rows=[], jjsip=FakeJJSIP())
 
         result = workflow.search(
             PatentRequest(
@@ -68,6 +69,34 @@ class SimulatedWorkflowTests(unittest.TestCase):
 
         self.assertEqual(result.status, "候选待确认")
         self.assertEqual([item.publication_no for item in result.candidates], ["CN1"])
+        self.assertIn("无人机", cprs.last_query)
+        self.assertNotIn("缺陷识别", cprs.last_query)
+
+    def test_search_limits_candidates_to_ten(self):
+        many = [
+            PatentCandidate(
+                title=f"一种图像识别方法{i}",
+                publication_no=f"CN{i}",
+                abstract="针对图像识别场景中的缺陷边界弱问题提出方案。",
+                main_ipc="G06V20/10",
+                ipcs=["G06V20/10"],
+                patent_type="发明",
+                source="fixture",
+            )
+            for i in range(12)
+        ]
+        workflow = PatentWorkflow(cprs=FakeCPRS(many), basis_rows=[], jjsip=FakeJJSIP())
+
+        result = workflow.search(
+            PatentRequest(
+                mode="normal",
+                raw_text="",
+                field="图像识别缺陷检测",
+                keywords=["图像识别", "缺陷检测"],
+            )
+        )
+
+        self.assertEqual(len(result.candidates), 10)
 
     def test_priority_search_simulation_uses_basis_class_and_keyword(self):
         workflow = PatentWorkflow(

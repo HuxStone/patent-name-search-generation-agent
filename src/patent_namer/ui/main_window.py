@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QSpinBox,
+    QSplitter,
     QStatusBar,
     QTableWidget,
     QTableWidgetItem,
@@ -39,6 +40,7 @@ from patent_namer.parser import parse_request
 from patent_namer.paths import AppPaths
 from patent_namer.preexam import JJSIPClient, PreexamCache
 from patent_namer.priority import load_basis_rows
+from patent_namer.query_keywords import generate_query_keywords
 from patent_namer.settings import AppConfig, ConfigStore
 from patent_namer.validator import format_results
 from patent_namer.workflow import PatentWorkflow
@@ -101,7 +103,7 @@ class SettingsDialog(QDialog):
         source_index = self.search_source.findData(self.config.search_source)
         self.search_source.setCurrentIndex(max(source_index, 0))
         self.default_count = QSpinBox()
-        self.default_count.setRange(1, 20)
+        self.default_count.setRange(1, 10)
         self.default_count.setValue(self.config.default_count)
         self.cache_ttl_days = QSpinBox()
         self.cache_ttl_days.setRange(1, 365)
@@ -150,6 +152,8 @@ class MainWindow(QMainWindow):
         self.candidates: list[PatentCandidate] = []
         self.matches: dict[str, list[EligibilityMatch]] = {}
         self.rewrite_results: list[RewriteResult] = []
+        self._updating_query_keywords = False
+        self._query_keywords_manual = False
 
         self.setWindowTitle("专利名称检索生成agent")
         self.resize(1180, 760)
@@ -170,8 +174,18 @@ class MainWindow(QMainWindow):
         root.setSpacing(10)
         self.setCentralWidget(central)
 
-        top = QWidget()
-        top_layout = QGridLayout(top)
+        self.work_area = QWidget()
+        work_layout = QHBoxLayout(self.work_area)
+        work_layout.setContentsMargins(0, 0, 0, 0)
+        work_layout.setSpacing(12)
+
+        self.input_box = QWidget()
+        input_layout = QVBoxLayout(self.input_box)
+        input_layout.setContentsMargins(0, 0, 0, 0)
+        input_layout.setSpacing(8)
+
+        self.control_panel = QWidget()
+        top_layout = QGridLayout(self.control_panel)
         top_layout.setContentsMargins(0, 0, 0, 0)
         top_layout.setHorizontalSpacing(10)
         top_layout.setVerticalSpacing(8)
@@ -180,10 +194,12 @@ class MainWindow(QMainWindow):
         self.mode_combo.addItems(["普通发明", "优审发明", "预审发明"])
         self.mode_combo.currentTextChanged.connect(self._mode_changed)
         self.count_spin = QSpinBox()
-        self.count_spin.setRange(1, 20)
-        self.count_spin.setValue(self.config.default_count)
+        self.count_spin.setRange(1, 10)
+        self.count_spin.setValue(min(self.config.default_count, 10))
+        self.region_label = QLabel("地区（仅预审可用）")
         self.region_query_input = QLineEdit()
-        self.region_query_input.setPlaceholderText("地区/保护中心关键词，例如：浙江、杭州、浙江省知识产权保护中心")
+        self.region_query_input.setPlaceholderText("输入城市名")
+        self.region_query_input.setMaximumWidth(150)
         self.region_query_input.textChanged.connect(self._schedule_protection_center_lookup)
         self.protection_center_combo = QComboBox()
         self.protection_center_combo.setMinimumWidth(280)
@@ -193,7 +209,7 @@ class MainWindow(QMainWindow):
         region_layout = QHBoxLayout(region_holder)
         region_layout.setContentsMargins(0, 0, 0, 0)
         region_layout.setSpacing(8)
-        region_layout.addWidget(self.region_query_input, 1)
+        region_layout.addWidget(self.region_query_input, 0)
         region_layout.addWidget(self.protection_center_combo, 1)
         self.class_input = self._editable_combo("限定分类号，可选，例如：G06F...")
         self.class_input.currentTextChanged.connect(self._classification_changed)
@@ -203,7 +219,7 @@ class MainWindow(QMainWindow):
         self._set_protection_center_options([])
         self.text_input = QTextEdit()
         self.text_input.setPlaceholderText("输入客户的技术领域或具体方案，例如：低空无人机巡检图像识别与缺陷定位")
-        self.text_input.setMinimumHeight(88)
+        self.text_input.setMinimumHeight(150)
         self.text_input.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
         self.text_input.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.text_input.textChanged.connect(self._schedule_parse_preview)
@@ -211,58 +227,54 @@ class MainWindow(QMainWindow):
         self.search_button = QPushButton("开始检索")
         self.rewrite_button = QPushButton("生成名称简介")
         self.copy_button = QPushButton("复制输出")
+        self.optimize_keywords_button = QPushButton("模型优化关键词")
         self.search_button.clicked.connect(self.search_candidates)
         self.rewrite_button.clicked.connect(self.rewrite_selected)
         self.copy_button.clicked.connect(self.copy_output)
-        self.input_action_bar = QWidget()
-        input_action_layout = QHBoxLayout(self.input_action_bar)
-        input_action_layout.setContentsMargins(0, 0, 0, 0)
-        input_action_layout.setSpacing(10)
-        input_action_layout.addWidget(self.search_button)
-        input_action_layout.addStretch(1)
+        self.optimize_keywords_button.clicked.connect(self.optimize_query_keywords)
+        self.query_editor_bar = QWidget()
+        query_editor_layout = QHBoxLayout(self.query_editor_bar)
+        query_editor_layout.setContentsMargins(0, 0, 0, 0)
+        query_editor_layout.setSpacing(8)
+        self.object_keyword_input = QLineEdit()
+        self.object_keyword_input.setPlaceholderText("用什么东西")
+        self.object_keyword_input.textEdited.connect(self._mark_query_keywords_manual)
+        self.action_keyword_input = QLineEdit()
+        self.action_keyword_input.setPlaceholderText("干什么事情")
+        self.action_keyword_input.textEdited.connect(self._mark_query_keywords_manual)
+        self.query_class_input = QLineEdit()
+        self.query_class_input.setReadOnly(True)
+        self.query_class_input.setPlaceholderText("分类号")
+        query_editor_layout.addWidget(QLabel("检索式"))
+        query_editor_layout.addWidget(QLabel("用什么东西"))
+        query_editor_layout.addWidget(self.object_keyword_input, 1)
+        query_editor_layout.addWidget(QLabel("干什么事情"))
+        query_editor_layout.addWidget(self.action_keyword_input, 1)
+        query_editor_layout.addWidget(QLabel("分类号"))
+        query_editor_layout.addWidget(self.query_class_input, 1)
+        query_editor_layout.addWidget(self.optimize_keywords_button)
+        query_editor_layout.addStretch(1)
+        query_editor_layout.addWidget(self.search_button)
+        self.input_action_bar = self.query_editor_bar
 
         top_layout.addWidget(QLabel("需求模式"), 0, 0)
         top_layout.addWidget(self.mode_combo, 0, 1)
         top_layout.addWidget(QLabel("数量"), 0, 2)
         top_layout.addWidget(self.count_spin, 0, 3)
-        top_layout.addWidget(QLabel("地区"), 0, 4)
+        top_layout.addWidget(self.region_label, 0, 4)
         top_layout.addWidget(region_holder, 0, 5)
         top_layout.addWidget(QLabel("分类号"), 1, 0)
         top_layout.addWidget(self.class_input, 1, 1, 1, 3)
         top_layout.addWidget(QLabel("关键词"), 1, 4)
         top_layout.addWidget(self.keyword_input, 1, 5)
-        top_layout.addWidget(self.text_input, 2, 0, 1, 6)
-        top_layout.addWidget(self.input_action_bar, 3, 0, 1, 6)
         top_layout.setColumnStretch(5, 1)
-        root.addWidget(top)
-
-        candidate_box = QWidget()
-        candidate_layout = QVBoxLayout(candidate_box)
-        candidate_layout.setContentsMargins(0, 0, 0, 0)
-        candidate_layout.setSpacing(6)
-        self.candidate_title = QLabel("候选专利")
-        self.candidate_title.setObjectName("sectionTitle")
-        candidate_layout.addWidget(self.candidate_title)
-        self.candidate_table = QTableWidget(0, 4)
-        self.candidate_table.setHorizontalHeaderLabels(["选择", "原名称", "公开号", "分类号"])
-        self.candidate_table.verticalHeader().setVisible(False)
-        self.candidate_table.setAlternatingRowColors(True)
-        self.candidate_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
-        self.candidate_table.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
-        self.candidate_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
-        self.candidate_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
-        self.candidate_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        self.candidate_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        self.candidate_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
-        candidate_layout.addWidget(self.candidate_table)
-        self.candidate_action_bar = QWidget()
-        candidate_action_layout = QHBoxLayout(self.candidate_action_bar)
-        candidate_action_layout.setContentsMargins(0, 0, 0, 0)
-        candidate_action_layout.setSpacing(10)
-        candidate_action_layout.addWidget(self.rewrite_button)
-        candidate_action_layout.addStretch(1)
-        candidate_layout.addWidget(self.candidate_action_bar)
-        root.addWidget(candidate_box, 1)
+        root.addWidget(self.control_panel)
+        self.input_title = QLabel("输入")
+        self.input_title.setObjectName("sectionTitle")
+        input_layout.addWidget(self.input_title)
+        input_layout.addWidget(self.text_input, 1)
+        input_layout.addWidget(self.query_editor_bar)
+        work_layout.addWidget(self.input_box, 1)
 
         self.output_box = QWidget()
         output_layout = QVBoxLayout(self.output_box)
@@ -281,7 +293,43 @@ class MainWindow(QMainWindow):
         output_buttons.addStretch(1)
         output_buttons.addWidget(self.copy_button)
         output_layout.addLayout(output_buttons)
-        root.addWidget(self.output_box)
+        work_layout.addWidget(self.output_box, 1)
+
+        self.candidate_box = QWidget()
+        candidate_layout = QVBoxLayout(self.candidate_box)
+        candidate_layout.setContentsMargins(0, 0, 0, 0)
+        candidate_layout.setSpacing(6)
+        self.candidate_title = QLabel("候选专利")
+        self.candidate_title.setObjectName("sectionTitle")
+        candidate_layout.addWidget(self.candidate_title)
+        self.candidate_table = QTableWidget(0, 4)
+        self.candidate_table.setHorizontalHeaderLabels(["原名称", "公开号", "分类号", "选择"])
+        self.candidate_table.verticalHeader().setVisible(False)
+        self.candidate_table.setAlternatingRowColors(True)
+        self.candidate_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.candidate_table.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOn)
+        self.candidate_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.candidate_table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.candidate_table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
+        self.candidate_table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        self.candidate_table.horizontalHeader().setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        candidate_layout.addWidget(self.candidate_table)
+        self.candidate_action_bar = QWidget()
+        candidate_action_layout = QHBoxLayout(self.candidate_action_bar)
+        candidate_action_layout.setContentsMargins(0, 0, 0, 0)
+        candidate_action_layout.setSpacing(10)
+        candidate_action_layout.addStretch(1)
+        candidate_action_layout.addWidget(self.rewrite_button)
+        candidate_layout.addWidget(self.candidate_action_bar)
+        self.main_splitter = QSplitter(Qt.Orientation.Vertical)
+        self.main_splitter.setHandleWidth(8)
+        self.main_splitter.setChildrenCollapsible(False)
+        self.main_splitter.addWidget(self.work_area)
+        self.main_splitter.addWidget(self.candidate_box)
+        self.main_splitter.setStretchFactor(0, 2)
+        self.main_splitter.setStretchFactor(1, 1)
+        self.main_splitter.setSizes([460, 220])
+        root.addWidget(self.main_splitter, 1)
 
         self.status_bar = QStatusBar()
         self.setStatusBar(self.status_bar)
@@ -341,6 +389,8 @@ class MainWindow(QMainWindow):
         self._update_parse_preview()
 
     def _schedule_parse_preview(self) -> None:
+        if self.sender() is self.text_input:
+            self._query_keywords_manual = False
         self.parse_timer.start()
 
     def _schedule_protection_center_lookup(self) -> None:
@@ -348,13 +398,28 @@ class MainWindow(QMainWindow):
             return
         self.protection_center_timer.start()
 
+    def _mark_query_keywords_manual(self) -> None:
+        if not self._updating_query_keywords:
+            self._query_keywords_manual = True
+
+    def _query_keywords_from_editor(self) -> list[str]:
+        values = [
+            self.object_keyword_input.text().strip(),
+            self.action_keyword_input.text().strip(),
+        ]
+        result: list[str] = []
+        for value in values:
+            if value and value not in result:
+                result.append(value)
+        return result
+
     def _request_from_form(self) -> PatentRequest:
         raw = self.text_input.toPlainText().strip()
         parsed = parse_request(raw)
         mode = MODE_VALUES.get(self.mode_combo.currentText(), parsed.mode)
         regions = [item.strip() for item in self.region_query_input.text().replace(",", " ").split() if item.strip()]
         classes = [item.strip() for item in self.class_input.currentText().replace(",", " ").split() if item.strip()]
-        keywords = [item.strip() for item in self.keyword_input.currentText().replace(",", " ").split() if item.strip()]
+        keywords = self._query_keywords_from_editor()
         center = self.protection_center_combo.currentData()
         if mode == "preexam" and isinstance(center, ProtectionCenter) and center.region:
             for region in reversed([item for item in center.region.split() if item]):
@@ -363,10 +428,12 @@ class MainWindow(QMainWindow):
         return replace(
             parsed,
             mode=mode,
-            count=self.count_spin.value(),
+            field=raw,
+            count=min(self.count_spin.value(), 10),
             regions=regions or parsed.regions,
-            classifications=classes or parsed.classifications,
-            explicit_keywords=keywords or parsed.explicit_keywords,
+            classifications=classes,
+            keywords=keywords,
+            explicit_keywords=keywords,
             protection_center=center.center if mode == "preexam" and isinstance(center, ProtectionCenter) else parsed.protection_center,
         )
 
@@ -382,7 +449,7 @@ class MainWindow(QMainWindow):
         if not hasattr(self, "protection_center_combo"):
             return
         if MODE_VALUES.get(self.mode_combo.currentText(), "normal") != "preexam":
-            self._set_protection_center_options([], placeholder="仅预审模式可用")
+            self._set_protection_center_options([], placeholder="")
             return
         query = self.region_query_input.text().strip()
         if not query:
@@ -443,6 +510,8 @@ class MainWindow(QMainWindow):
 
     def _classification_changed(self, text: str) -> None:
         classification = text.strip().upper()
+        if hasattr(self, "query_class_input"):
+            self.query_class_input.setText(classification)
         if not classification:
             return
         for item in self.preexam_classes:
@@ -466,7 +535,46 @@ class MainWindow(QMainWindow):
         combo.setCompleter(completer)
 
     def _update_parse_preview(self) -> None:
-        return
+        if not hasattr(self, "object_keyword_input"):
+            return
+        self.query_class_input.setText(self.class_input.currentText().strip())
+        if self._query_keywords_manual:
+            return
+        keywords = generate_query_keywords(self.text_input.toPlainText())
+        self._updating_query_keywords = True
+        try:
+            self.object_keyword_input.setText(keywords.object_keyword)
+            self.action_keyword_input.setText(keywords.action_keyword)
+        finally:
+            self._updating_query_keywords = False
+
+    def optimize_query_keywords(self) -> None:
+        text = self.text_input.toPlainText().strip()
+        if not text:
+            QMessageBox.information(self, "提示", "请先输入技术领域或技术方案。")
+            return
+        if not self.config.llm_api_key:
+            keywords = generate_query_keywords(text)
+            self._refresh_status("已生成本地关键词", "未配置 DeepSeek API Key，已使用本地规则。")
+        else:
+            try:
+                rewriter = DeepSeekRewriter(
+                    base_url=self.config.llm_base_url,
+                    api_key=self.config.llm_api_key,
+                    model=self.config.llm_model,
+                )
+                keywords = rewriter.suggest_query_keywords(text)
+                self._refresh_status("关键词已优化", "已根据输入文本更新检索关键词。")
+            except Exception as exc:
+                keywords = generate_query_keywords(text)
+                self._refresh_status("模型优化失败", f"{exc}；已使用本地规则。")
+        self._updating_query_keywords = True
+        try:
+            self.object_keyword_input.setText(keywords.object_keyword)
+            self.action_keyword_input.setText(keywords.action_keyword)
+        finally:
+            self._updating_query_keywords = False
+        self._query_keywords_manual = True
 
     def _refresh_status(self, state: str, detail: str = "") -> None:
         message = f"{state}：{detail}" if detail else state
@@ -496,10 +604,27 @@ class MainWindow(QMainWindow):
             paths=self.paths,
         )
 
-    def search_candidates(self) -> None:
-        request = self._request_from_form()
+    def _validate_search_request(self, request: PatentRequest, show_message: bool = True) -> bool:
+        message = ""
         if not request.field:
-            QMessageBox.information(self, "提示", "请先输入技术领域或技术方案。")
+            message = "请先输入技术领域或技术方案。"
+        elif not request.keywords:
+            message = "请先确认或填写检索式关键词。"
+        elif request.mode == "priority" and not request.classifications:
+            message = "优审模式请先填写分类号。"
+        elif request.mode == "preexam" and not request.classifications:
+            message = "预审模式请先选择保护中心分类号。"
+        if not message:
+            return True
+        if show_message:
+            QMessageBox.information(self, "提示", message)
+            self._refresh_status("无法检索", message)
+        return False
+
+    def search_candidates(self) -> None:
+        self._update_parse_preview()
+        request = self._request_from_form()
+        if not self._validate_search_request(request):
             return
         if self.config.search_source == "google_patents":
             search = build_google_patents_search(request)
@@ -525,9 +650,14 @@ class MainWindow(QMainWindow):
         self._refresh_status("检索完成", f"候选 {len(result.candidates)} 件。{result.message}")
 
     def _fill_candidates(self, candidates: Iterable[PatentCandidate]) -> None:
-        rows = list(candidates)
+        rows = list(candidates)[:10]
         self.candidate_table.setRowCount(len(rows))
         for row, candidate in enumerate(rows):
+            values = [candidate.title, candidate.publication_no, candidate.classification]
+            for col, value in enumerate(values):
+                item = QTableWidgetItem(value)
+                item.setFlags(item.flags() ^ Qt.ItemFlag.ItemIsEditable)
+                self.candidate_table.setItem(row, col, item)
             checkbox = QCheckBox()
             checkbox.setChecked(candidate.selectable)
             holder = QWidget()
@@ -535,17 +665,12 @@ class MainWindow(QMainWindow):
             layout.setContentsMargins(0, 0, 0, 0)
             layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
             layout.addWidget(checkbox)
-            self.candidate_table.setCellWidget(row, 0, holder)
-            values = [candidate.title, candidate.publication_no, candidate.classification]
-            for col, value in enumerate(values, start=1):
-                item = QTableWidgetItem(value)
-                item.setFlags(item.flags() ^ Qt.ItemFlag.ItemIsEditable)
-                self.candidate_table.setItem(row, col, item)
+            self.candidate_table.setCellWidget(row, 3, holder)
 
     def _selected_candidates(self) -> list[PatentCandidate]:
         selected: list[PatentCandidate] = []
-        for row, candidate in enumerate(self.candidates):
-            widget = self.candidate_table.cellWidget(row, 0)
+        for row, candidate in enumerate(self.candidates[: self.candidate_table.rowCount()]):
+            widget = self.candidate_table.cellWidget(row, 3)
             checkbox = widget.findChild(QCheckBox) if widget else None
             if checkbox and checkbox.isChecked():
                 selected.append(candidate)
@@ -592,11 +717,11 @@ class MainWindow(QMainWindow):
     def _classification_for_rewrite(self, request: PatentRequest, candidate: PatentCandidate) -> str:
         if request.mode not in {"priority", "preexam"}:
             return ""
+        if request.classifications:
+            return request.classifications[0]
         match_list = self.matches.get(candidate.publication_no) or []
         if match_list:
             return match_list[0].classification
-        if request.classifications:
-            return request.classifications[0]
         return candidate.main_ipc
 
     def copy_output(self) -> None:

@@ -48,10 +48,10 @@ class PatentWorkflow:
             return result
         try:
             self.cprs.login()
-            query = _build_query(request)
+            query = build_search_query(request)
             row_count = max(request.count * 8, 20)
             ranked = rank_candidates(self.cprs.search(query, row_count=row_count), request.keywords)
-            result.candidates = ranked[: max(request.count * 5, 10)]
+            result.candidates = ranked[:10]
             if request.mode == "priority":
                 self._apply_priority_filter(result)
             elif request.mode == "preexam":
@@ -132,8 +132,8 @@ class PatentWorkflow:
         return results
 
 
-def _build_query(request: PatentRequest) -> str:
-    parts = [request.field, "发明专利"]
+def build_search_query(request: PatentRequest) -> str:
+    parts = ["发明专利"]
     parts.extend(request.classifications)
-    parts.extend(request.keywords[:4])
+    parts.extend(request.keywords[:2])
     return " ".join(part for part in parts if part)
